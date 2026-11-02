@@ -115,6 +115,47 @@ test('focus audio reads and persists the shared MoonPet volume including mute',a
  }
 })
 
+test('focus preview uses the requested volume without changing the saved volume',async()=>{
+ await read('/dsh-moonpet/api/config','PUT',JSON.stringify({volume:0.02}))
+ try {
+  const preview=await read('/dsh-moonpet/api/focus','POST',JSON.stringify({action:'preview',sound:'bells',volume:0}))
+  assert.equal(preview.ok,true)
+  assert.equal(preview.focus.audio.volume,0)
+  assert.equal(preview.focus.audio.configVolume,0.02)
+  assert.equal((await read('/dsh-moonpet/api/config')).config.volume,0.02)
+ } finally { await read('/dsh-moonpet/api/focus','POST','{"action":"dismiss"}') }
+})
+
+test('focus preview rejects invalid requested volumes',async()=>{
+ try {
+  for(const volume of [null,-0.01,1.01,'0.5']){
+   const preview=await read('/dsh-moonpet/api/focus','POST',JSON.stringify({action:'preview',sound:'bells',volume}))
+   assert.equal(preview.ok,false)
+   assert.match(preview.error,/音量应为/)
+  }
+ } finally { await read('/dsh-moonpet/api/focus','POST','{"action":"dismiss"}') }
+})
+
+test('focus preview without an explicit volume uses the saved volume',async()=>{
+ await read('/dsh-moonpet/api/config','PUT',JSON.stringify({volume:0.02}))
+ try {
+  const preview=await read('/dsh-moonpet/api/focus','POST','{"action":"preview","sound":"bells"}')
+  assert.equal(preview.ok,true)
+  assert.equal(preview.focus.audio.volume,0.02)
+ } finally { await read('/dsh-moonpet/api/focus','POST','{"action":"dismiss"}') }
+})
+
+test('saving the existing volume restores it to an active preview',async()=>{
+ await read('/dsh-moonpet/api/config','PUT',JSON.stringify({volume:0.02}))
+ try {
+  await read('/dsh-moonpet/api/focus','POST',JSON.stringify({action:'preview',sound:'bells',volume:0}))
+  await read('/dsh-moonpet/api/config','PUT',JSON.stringify({scale:6}))
+  assert.equal((await read('/dsh-moonpet/api/focus')).focus.audio.volume,0)
+  await read('/dsh-moonpet/api/config','PUT',JSON.stringify({volume:0.02}))
+  assert.equal((await read('/dsh-moonpet/api/focus')).focus.audio.volume,0.02)
+ } finally { await read('/dsh-moonpet/api/focus','POST','{"action":"dismiss"}') }
+})
+
 for (const character of ['whale', 'sakura', 'stella', 'yuzu']) test(`selecting ${character} switches session events to its independent expressions`, async () => {
   await read('/dsh-moonpet/api/config', 'PUT', JSON.stringify({spritePack:character,petEnabled:true}))
   const boot = await read('/dsh-moonpet/api/bootstrap')
