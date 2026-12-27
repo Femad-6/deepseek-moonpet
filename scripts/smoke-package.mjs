@@ -60,4 +60,37 @@ for(const [type,data,status] of [
   const art=await read(response.pet.sprite.url)
   assert.equal(art.status,200);assert.equal(art.headers['Content-Type'],'image/png')
 }
-console.log('Packed package smoke passed: fresh install, Moon and Whale event transitions, art/UI routes, namespace isolation and cross-origin guard.')
+for (const spritePack of ['whale', 'sakura', 'stella', 'yuzu']) {
+  await read('/dsh-moonpet/api/config', {}, 'PUT', JSON.stringify({ spritePack, idleMotionEnabled: true }))
+  const pet = (await json('/dsh-moonpet/api/bootstrap')).pet
+  assert.equal(pet.motions.length, 6)
+  for (const motion of pet.motions) {
+    const art = await read(motion.url)
+    assert.equal(art.status, 200)
+    assert.equal(art.headers['Content-Type'], motion.file.endsWith('.webp') ? 'image/webp' : 'image/png')
+    assert.ok(art.bytes.length > 1000)
+    for (const page of motion.pages || []) {
+      const result=await read(page.url);assert.equal(result.status,200)
+      assert.equal(result.headers['Content-Type'],page.file.endsWith('.webp')?'image/webp':'image/png')
+    }
+    assert.ok(motion.voice?.url, 'selected-A motion voice is included')
+    const voice = await read(motion.voice.url)
+    assert.equal(voice.status, 200)
+    assert.equal(voice.headers['Content-Type'], 'audio/wav')
+    assert.equal(voice.bytes.toString('ascii', 0, 4), 'RIFF')
+  }
+}
+for (const [voicePack, opening] of [['moonpet-maple', 'Hat in place'], ['moonpet-serena', '扶好小帽子']]) {
+  await read('/dsh-moonpet/api/config', {}, 'PUT', JSON.stringify({ spritePack: 'yuzu', voicePack }))
+  const next = await json('/dsh-moonpet/api/next')
+  assert.equal(next.voicePack, voicePack)
+  const pet = (await json('/dsh-moonpet/api/bootstrap')).pet
+  const voice = pet.motions.find(motion => motion.id === 'personal').voice
+  assert.ok(voice.text.startsWith(opening))
+  for (const url of [next.voice.url, voice.url]) {
+    const clip = await read(url)
+    assert.equal(clip.status, 200)
+    assert.equal(clip.bytes.toString('ascii', 0, 4), 'RIFF')
+  }
+}
+console.log('Packed package smoke passed: states, motion assets, combined voice packs, UI routes and cross-origin guard.')

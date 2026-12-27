@@ -1,0 +1,192 @@
+{
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+  "revision": "0c0e3051f131929182e2c023b9537f8b1c68adfe",
+  "modelSha256": "38b1d5971bdbd982b561cccec982669a53b0537c3cf5e9bd4778ed07bb2f5137",
+  "voice": "Serena",
+  "instruct": "声音温柔亲切、松弛，像贴心朋友坐在身边轻声鼓励。用轻柔自然的标准普通话，像在安静房间里陪伴朋友。音量偏轻，语速舒缓而清晰，有自然呼吸和语气起伏，短句之间从容停顿，句尾轻轻收住。",
+  "device": "cuda",
+  "catalogueSha256": "679556891d52932ebc561f3a730149d3c6dc1bb57f902463853b5bc9092f5b61",
+  "sampleRate": 24000,
+  "tailPadSeconds": 0.45,
+  "temperature": 0.7,
+  "topP": 0.9,
+  "repetitionPenalty": 1.1,
+  "clips": [
+    {
+      "file": "en0001.wav",
+      "sha256": "92921d8e24ea46146fe9fbe360527b24d42ec56a2e6727294d034b1a1681e926",
+      "seconds": 4.21,
+      "seed": 20261024,
+      "batchSize": 1,
+      "audition": true
+    },
+    {
+      "file": "en0002.wav",
+      "sha256": "f2702534d67aa780996e0b9c854f544a84f0dda56a7cdabb6b1b201958aa3e06",
+      "seconds": 3.01,
+      "seed": 20261024,
+      "batchSize": 3
+    },
+    {
+      "file": "en0003.wav",
+      "sha256": "86725378bb79271095ed0aef12a59029149d70179685454c8c5469caca4188b6",
+      "seconds": 3.57,
+      "seed": 20261024,
+      "batchSize": 3
+    },
+    {
+      "file": "en0004.wav",
+      "sha256": "6222c2229a1e431b37b57326891688744b9428c6076793e6acc02ad95ad053d5",
+      "seconds": 2.77,
+      "seed": 20261024,
+      "batchSize": 3
+    },
+    {
+      "file": "en0005.wav",
+      "sha256": "2d9f19645aa0619be48c0017dae4ab46eccfcc3c53ef16d8d2754aabe984250c",
+      "seconds": 5.65,
+      "seed": 20261028,
+      "batchSize": 4
+    },
+    {
+      "file": "en0006.wav",
+      "sha256": "2d2b442776471a7fcc717dd76120f229223bda642315fec3a97fe1c4d32ab0ca",
+      "seconds": 3.81,
+      "seed": 20261028,
+      "batchSize": 4
+    },
+    {
+      "file": "en0007.wav",
+      "sha256": "63f82682e5acba2f2f731dd79cafd7bbe712573bccbc724828273b849a13415d",
+      "seconds": 6.77,
+      "seed": 20261028,
+      "batchSize": 4
+    },
+    {
+      "file": "en0008.wav",
+      "sha256": "df837a52e98eac99157e1b9c11e9b2450479ae1ab6766715d0c6a91f1cac498c",
+      "seconds": 3.33,
+      "seed": 20261028,
+      "batchSize": 4
+    },
+    {
+      "file": "en0009.wav",
+      "sha256": "10f09a540e29c7da73024a93266748da5e9891d250f5612372be8b9d731defda",
+      "seconds": 3.89,
+      "seed": 20261032,
+      "batchSize": 4
+    },
+    {
+      "file": "en0010.wav",
+      "sha256": "7e9d577483773ef51c5af3c9e266e459c95e219901f4b5575af93512eb66448a",
+      "seconds": 2.85,
+      "seed": 20261032,
+      "batchSize": 4
+    },
+    {
+      "file": "en0011.wav",
+      "sha256": "8c5ef5da3afbc4e4e6035906113791876b9cfdbecabb8c552ebb7eecc7f03285",
+      "seconds": 3.25,
+      "seed": 20261032,
+      "batchSize": 4
+    },
+    {
+      "file": "en0012.wav",
+      "sha256": "bcc5b987b25ff6d2b0f3e6b4393c6458d289e4e874defe0b93460ac631fa1212",
+      "seconds": 4.69,
+      "seed": 20261032,
+      "batchSize": 4
+    },
+    {
+      "file": "en0013.wav",
+      "sha256": "cbbb14b0b944f2a972648cd72de13276af9d9907f8936108527744791d0807a4",
+      "seconds": 5.01,
+      "seed": 20261036,
+      "batchSize": 4
+    },
+    {
+      "file": "en0014.wav",
+      "sha256": "530509f95702bff1f1a143d39e6b0a0777097b57fc6a68d6069ff57e653e9a74",
+      "seconds": 3.65,
+      "seed": 20261036,
+      "batchSize": 4
+    },
+    {
+      "file": "en0015.wav",
+      "sha256": "5e87ce99cee2666f94d5bb12bd70cf95b63787b81ea6453c399e72f59ede8f12",
+      "seconds": 3.81,
+      "seed": 20261036,
+      "batchSize": 4
+    },
+    {
+      "file": "en0016.wav",
+      "sha256": "9bb7b17881a848f0a2a0c75a85b8243dbb610c76ed535aad727ff3e3b8e049a0",
+      "seconds": 3.65,
+      "seed": 20261036,
+      "batchSize": 4
+    },
+    {
+      "file": "en0017.wav",
+      "sha256": "b694bc8b07ce57868ccde8200e1fa1111972078ad378cd8532aa872bb0d6bfc2",
+      "seconds": 3.17,
+      "seed": 20261040,
+      "batchSize": 4
+    },
+    {
+      "file": "en0018.wav",
+      "sha256": "8bb607ee2034500205daa933db5e2bfdeb160d6195ebb4fe12fdddd8e0a2e9eb",
+      "seconds": 4.29,
+      "seed": 20261040,
+      "batchSize": 4
+    },
+    {
+      "file": "en0019.wav",
+      "sha256": "b1e333e934d57a07ee406692c84762832d191fff6f2aaf43f1fa3f3e19ade9e1",
+      "seconds": 4.29,
+      "seed": 20261040,
+      "batchSize": 4
+    },
+    {
+      "file": "en0020.wav",
+      "sha256": "47087f8daa0ceb028cbdc23b92fc1de555d0a72bda4e82697afb28853d4d3d72",
+      "seconds": 4.21,
+      "seed": 20261040,
+      "batchSize": 4
+    },
+    {
+      "file": "en0021.wav",
+      "sha256": "a104842ea22ecf03fc130689d1c061f5a1d4296aded04da06f561dab28cd58f3",
+      "seconds": 4.05,
+      "seed": 20261044,
+      "batchSize": 4
+    },
+    {
+      "file": "en0022.wav",
+      "sha256": "b2ed89f62fbfd63227666118831066ac0f8f5f0877501c9e76b140f545caae05",
+      "seconds": 4.93,
+      "seed": 20261044,
+      "batchSize": 4
+    },
+    {
+      "file": "en0023.wav",
+      "sha256": "e8270b99176348e0fe3c0662c2a2720fb751b70a4a91501a4b031d59aed4467b",
+      "seconds": 5.73,
+      "seed": 20261044,
+      "batchSize": 4
+    },
+    {
+      "file": "en0024.wav",
+      "sha256": "ae203a9120918153a3258ebedafce2e6ff375829118a3c778b2be23ba78b2b34",
+      "seconds": 3.65,
+      "seed": 20261044,
+      "batchSize": 4
+    },
+    {
+      "file": "en0025.wav",
+      "sha256": "1532b0f3435c17e3e2e5d316836f5826ce27b2801fcf865b7ac6592a903cc673",
+      "seconds": 4.37,
+      "seed": 20261048,
+      "batchSize": 1
+    }
+  ]
+}

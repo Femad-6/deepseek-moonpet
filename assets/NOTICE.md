@@ -1,5 +1,12 @@
 # Asset provenance
 
+The installed package ships the artwork as WebP: every sprite PNG and every motion
+sheet below also exists re-encoded under the same name with a `.webp` extension, and
+`pet.json` / `motions.json` name those files. The PNG originals described here remain
+the source of record in the repository and are excluded from the npm tarball by
+`sprites/.npmignore` and `motions/.npmignore`; the provenance statements below apply to
+both encodings.
+
 `packs/sakura/sprites/*.png`, `packs/stella/sprites/*.png`, and `packs/yuzu/sprites/*.png` were generated on 2026-10-24 using the built-in ImageGen tool from original text descriptions approved by the project user. Each character was generated as a 1536x1024 transparent 4-by-2 sheet, then mechanically split into eight 384x512 RGBA PNGs using System.Drawing; the generated alpha channel is preserved. No game assets, external character references or voices were copied. The shared prompt, character-specific prompts, and state order are recorded in `docs/characters.md`. The rights limitations below apply to these generated assets as well.
 
 `icon.svg` is a self-contained SVG portrait tile embedding the bundled `packs/whale/sprites/idle.png` illustration, framed and cropped with code-authored SVG geometry. Its embedded bitmap is encoded as lossless WebP using Pillow (`lossless=True`, `method=6`, `exact=True`), preserving the original canvas dimensions and all visible source pixels; rows below the SVG clipping area are cleared with an interpolation guard while keeping the complete SVG below DSH's 256 KiB plugin-icon limit. The original PNG sprite is unchanged. It shares that illustration's provenance and rights limitations below. The settings panel uses the same portrait through `/dsh-moonpet/asset/ui/brand.svg`; no external image service is required.
@@ -21,3 +28,23 @@ The built-in pricing JSON is an inherited historical snapshot used only for esti
 ## Hand-drawn dialogue balloon
 
 `ui/dialog-handdrawn.svg` is an original vector drawing for MoonPet, visually inspired by the irregular oval and integrated tail of [手書きお団子ふきだし1](https://fukidesign.com/e1846/) by TopeconHeroes / ダーヤマ. The downloaded reference SVG is not included in the package; the path was drawn anew for this widget.
+# 多帧空闲动作（2026-11-08 接入）
+
+`packs/{whale,sakura,stella,yuzu}/motions/*.png` 是本会话于 2026-11-05 使用内置 ImageGen 为项目制作的 24 张透明动作图集，共 240 帧。参考各角色已有待机立绘；鲸蓝为抱抱鲸鱼、其余角色分别为整理蝴蝶结、抚胸致意和整理猫耳帽，另有张望、招手、伸懒腰、哈欠和轻跳。素材未提取自 dsh-pet。图集保留生成结果；星璃哈欠使用明确行范围取帧，以避免非均匀行距造成裁切。生成素材沿用本文件中的参考素材权利限制，不主张生成结果具有排他的版权。帧间细节与轮廓仍可能有变化。
+
+## A 版动作语音（2026-11-08）
+
+鲸蓝的 `motions/wave-v3-alpha-*.png` 于2026-11-09经用户明确同意，使用脚本只清理生成图中的低透明度背景。全部RGB及人物与抗锯齿边缘像素、画布尺寸和定位均保留；原始三页图集仍保留。该处理不涉及重新绘制角色。
+
+`packs/{whale,sakura,stella,yuzu}/motions/audio/*.wav` 使用本机 Qwen3-TTS-12Hz-1.7B-CustomVoice 原生 Serena 音色生成，风格经用户试听选择；没有克隆真人或游戏角色原声。招手、伸懒腰和哈欠复用已确认录音，其余六句按相同风格补齐，统一响度后映射为24组动作音频。模型信息、指令、文本及文件哈希记录在各目录 SOURCE.json，制作方式见 docs/motion-voices.md。
+
+## 三位招手重制（2026-11-10）
+
+`packs/{sakura,stella,yuzu}/motions/wave-24-alpha-*.png` 共九页、72帧，使用内置imagegen根据各自原待机立绘生成，前页仅作跨页姿态参考。用户已同意沿用脚本Alpha清理；派生图RGB和人物轮廓保持原生成值，仅清除低透明度背景。脚底与身体尺度由定位元数据校准。完整提示词和检查记录在仓库 `docs/animation-studies/character-waves-v2/`，制作预览不随npm包分发。A版语音未重录，原始图集本地保留。
+
+## 其余动作重制（2026-11-10）
+
+四位角色的 look、stretch、yawn、hop、hug/personal 使用内置imagegen根据本项目原立绘生成，共60页源图。源图及完整提示词保存在仓库 docs/animation-studies/remaining-actions-v2；部分未合格源帧未采用。按用户已明确同意的方式只处理背景Alpha，RGB保持不变；樱铃hop第一页额外恢复失败的白底Alpha，同样保留RGB。rest-reference.png为原立牌的Alpha清理副本，用于起止姿态。展示尺度、选帧及轨迹通过播放元数据校准，A版录音未修改。上述素材沿用本文件已有生成素材权利限制。
+2026-11-17：鲸蓝 `motions/hop-landing-20261117.png` 为内置 imagegen 生成的 8 姿态落地修补图。最终生成文件原样复制，未对人物像素进行脚本编辑。提示词、旧清单和定位信息保存在 `docs/animation-studies/landing-repair-20261117/`（研究文件不随 npm 包分发）。
+
+2026-11-17 后续：樱铃、星璃、森柚的同名落地修补图各为 8 姿态内置 imagegen 素材；按此前确认的 Alpha 清理方式，仅清除距人物实心轮廓 3 像素以外的 Alpha ≤3 噪点，RGB 与轮廓邻域 RGBA 不变。原图、派生图、完整提示词和定位数据在 `docs/animation-studies/cast-landing-repair-20261117/`，沿用本文件生成素材权利限制。

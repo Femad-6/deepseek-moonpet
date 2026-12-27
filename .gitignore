@@ -10,7 +10,17 @@ Thumbs.db
 Desktop.ini
 pet-browser-probe.html
 edge-probe-*/
+.playwright-cli/
 # 语音包生成器的默认输出目录（生成物不进仓库）
 voice-packs/
 __pycache__/
 *.pyc
+# 动作图集原稿只留本地工作区；测试夹具除外
+assets/packs/*/motions/*.png
+assets/packs/*/motions/*.webp
+!assets/packs/whale/motions/hug.png
+!assets/packs/*/motions/hop-landing-20261117.png
+# 动画研究预览只保留测试引用的注册数据
+docs/animation-studies/**
+!docs/animation-studies/**/
+!docs/animation-studies/**/registration.json

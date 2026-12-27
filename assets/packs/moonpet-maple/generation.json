@@ -1,0 +1,139 @@
+{
+  "model": "hexgrad/Kokoro-82M-v1.1-zh",
+  "revision": "01e7505bd6a7a2ac4975463114c3a7650a9f7218",
+  "modelSha256": "b1d8410fa44dfb5c15471fd6c4225ea6b4e9ac7fa03c98e8bea47a9928476e2b",
+  "voice": "af_maple",
+  "speed": 0.95,
+  "device": "cuda",
+  "seed": 20261024,
+  "catalogueSha256": "679556891d52932ebc561f3a730149d3c6dc1bb57f902463853b5bc9092f5b61",
+  "sampleRate": 24000,
+  "tailPadSeconds": 0.45,
+  "clips": [
+    {
+      "file": "en0001.wav",
+      "sha256": "3fffb4680d25e534d46814c12ae0528b87c0cf70f934cec24a3a18f037791ce3",
+      "seconds": 3.75
+    },
+    {
+      "file": "en0002.wav",
+      "sha256": "ef4f1e8254d356e3bf85a7859e3250ff8013a4c9cabb6130481e488e30b7c09d",
+      "seconds": 3.6
+    },
+    {
+      "file": "en0003.wav",
+      "sha256": "9e31f49878f8b196fb765ebe90c86bd6447cf3175c668d15f7f6ea347ded3042",
+      "seconds": 3.55
+    },
+    {
+      "file": "en0004.wav",
+      "sha256": "ba192a1192f10a945445d99d26bf7bfa554c773c3d5a62871259f32a0981fbbe",
+      "seconds": 3.3
+    },
+    {
+      "file": "en0005.wav",
+      "sha256": "abcbc67e01dba8449b652a55128108d55900f9e7b6c82d3ab2fc3b266be98ea3",
+      "seconds": 3.65
+    },
+    {
+      "file": "en0006.wav",
+      "sha256": "0bbf8bd10e1c9efd3e150f245f6db021b6107b9810a6985e83b7e9c25462d6bc",
+      "seconds": 3.575
+    },
+    {
+      "file": "en0007.wav",
+      "sha256": "860c21f77eb01fb18bdbd6da4d993222f07dc8c7d707783015ade6170b446680",
+      "seconds": 3.825
+    },
+    {
+      "file": "en0008.wav",
+      "sha256": "c3e9e2bc09c68af0ba4ead673c65653118b2b47dbb4104eef54ac214ea36ef5c",
+      "seconds": 3.35
+    },
+    {
+      "file": "en0009.wav",
+      "sha256": "18782f0c9744e9125ed7985f19a11f97203ba0d70328369a12dd37e19290c530",
+      "seconds": 3.75
+    },
+    {
+      "file": "en0010.wav",
+      "sha256": "911a772cf21efda41999f821ad191e2f8c491b2098767775fb9ffc691e3233f5",
+      "seconds": 3.475
+    },
+    {
+      "file": "en0011.wav",
+      "sha256": "4f7133d4dcd5d95721e90fac26c50cbec2b1a9a1bf89813dd8f0ca9fb6684611",
+      "seconds": 3.5
+    },
+    {
+      "file": "en0012.wav",
+      "sha256": "31a529f10f41c9df2d8963278cf5670461e75c304e7015547a94b4273254d72b",
+      "seconds": 3.425
+    },
+    {
+      "file": "en0013.wav",
+      "sha256": "295e477cc4b409e9af46f6c9c78a9bed64c80495e293b9085223927fcb2b97fb",
+      "seconds": 4.9
+    },
+    {
+      "file": "en0014.wav",
+      "sha256": "fc1197a23f75cc7787d98586d4ef5e48f50a7a417bebca788474cf53bf9e72bd",
+      "seconds": 4.475
+    },
+    {
+      "file": "en0015.wav",
+      "sha256": "2ddeb3bb31db6e376487be90b0d1af0125d7332099396ac1baf9233316a8b72d",
+      "seconds": 4.35
+    },
+    {
+      "file": "en0016.wav",
+      "sha256": "5bc4bc5e5fad245aaba55451191687dd39d32255a58e28d2b61ddc2e068811d6",
+      "seconds": 5.225
+    },
+    {
+      "file": "en0017.wav",
+      "sha256": "edfde39510e8c296d7deeb78c2e251dbbae9efa135f3ac82b974832c29d7b49c",
+      "seconds": 4.55
+    },
+    {
+      "file": "en0018.wav",
+      "sha256": "38e8e5de335363bcaef42c9fd6372786d3d671e9e00d2ff031fbb962afebd90f",
+      "seconds": 5.125
+    },
+    {
+      "file": "en0019.wav",
+      "sha256": "b57b818584a7cf81a24992089786a0f0a33ec24e53e4ae9048f51fe5b0d6ff56",
+      "seconds": 4.6
+    },
+    {
+      "file": "en0020.wav",
+      "sha256": "8289cac0d272721cea1c7dcfdad9854d849a939fea1471a54ccafcce9300e489",
+      "seconds": 4.075
+    },
+    {
+      "file": "en0021.wav",
+      "sha256": "f8927b306340676b7fb5313f4882780671c7f7e30e34d07706cbd77fe9aeb2c1",
+      "seconds": 4.625
+    },
+    {
+      "file": "en0022.wav",
+      "sha256": "1226429bad57f1ca7185b87dd9f9dc858420d5ae054f5d0a73cb668e4690ef6b",
+      "seconds": 4.3
+    },
+    {
+      "file": "en0023.wav",
+      "sha256": "03752fc20bc3d82c2ba4ffc8784260e75f3dbb62deadb953fc8598e2c8d533c1",
+      "seconds": 4.85
+    },
+    {
+      "file": "en0024.wav",
+      "sha256": "a4a34282111f3bfde88efdad5a4e741c084603e32a0e3e7982787f0347dc0a2d",
+      "seconds": 4.325
+    },
+    {
+      "file": "en0025.wav",
+      "sha256": "0c110260f3684a828b5450dbaba5180f6cd157eadb0f52ed2fce1715d7338821",
+      "seconds": 4.725
+    }
+  ]
+}

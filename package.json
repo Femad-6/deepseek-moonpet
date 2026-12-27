@@ -1,19 +1,23 @@
 {
   "name": "dsh-moonpet",
-  "version": "0.1.7",
+  "version": "0.1.10-preview.19",
   "icon": "assets/icon.svg",
-  "description": "MoonPet（月伴）— DeepSeek Harness 状态宠物与番茄钟：表情联动、工作时长记录、多语言字幕和休息提醒。",
+  "description": "MoonPet（月伴）— DeepSeek Harness 桌宠与番茄钟：会话状态实时换表情、四位角色 24 帧动作与语音、专注计时与休息提醒、本地用量与余额账本。",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
     ".": "./lib/index.js",
-    "./client": "./lib/client.js",
+    "./client": "./lib/client-module.js",
+    "./locale/*.json": "./locale/*.json",
     "./package.json": "./package.json"
   },
   "files": [
     "lib",
     "assets",
-    "docs",
+    "docs/*.md",
+    "docs/*.csv",
+    "docs/*.svg",
+    "locale/*.json",
     "cordis.patch.yml",
     "README.md",
     "LICENSE",
@@ -27,10 +31,25 @@
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-workspace"
+      ]
+    },
+    "compatibility": {
+      "dshReleases": {
+        "0.3.0-rc.2": "compatible",
+        "0.3.0-rc.4": "compatible",
+        "0.4.0-rc.1": "compatible"
+      }
     }
   },
   "engines": {
-    "node": "^22.19.0 || >=24.0.0"
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": "^0.3.0-rc.2 || ^0.4.0-rc.1"
   },
   "license": "MIT",
   "keywords": [
@@ -38,9 +57,19 @@
     "dsh-plugin",
     "deepseek",
     "harness",
+    "deepseek-harness",
+    "cordis",
+    "pet",
     "desktop-pet",
+    "status-pet",
+    "floating-widget",
+    "pomodoro",
+    "focus",
+    "focus-timer",
     "moonpet",
-    "状态宠物"
+    "桌宠",
+    "状态宠物",
+    "番茄钟"
   ],
   "author": "Femad-6",
   "repository": {

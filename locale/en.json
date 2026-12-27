@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "MoonPet",
+    "description": "A floating status pet with a focus timer for DeepSeek Harness. The character changes expression with real session events (thinking, running a tool, waiting for approval, done, failed) and plays 24-fps idle motions in four hand-made character packs. A Pomodoro timer with break reminders and a local token/cost ledger are included. Open the gear on the pet or Settings → MoonPet to change character, size, volume, interface language (中文/English), import a character pack (.zip) or register a GitHub owner/repo pack. It makes no model calls and needs no API key. With the plugin disabled the pet, timer and session observation stop; turn off Follow status to keep only a static character.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,12 +1,13 @@
 {
   "id": "sakura",
   "displayName": "樱铃 · Sakura",
-  "description": "粉发樱花主题角色，温柔活泼；八种状态独立立绘，无内置角色语音。",
-  "defaultSprite": "idle.png",
+  "description": "粉发樱花主题角色，温柔活泼；八种状态立绘，含六类24帧动作序列和A版动作语音。",
+  "defaultSprite": "idle.webp",
   "crop": {
     "x": 0,
     "y": 0,
     "w": 1,
     "h": 1
-  }
+  },
+  "displayNameEn": "Sakura · Cherry Blossom"
 }

@@ -1,0 +1,47 @@
+{
+  "wave": {
+    "file": "wave.wav",
+    "text": "Hi there! I am so happy to see you.",
+    "seconds": 3.325
+  },
+  "stretch": {
+    "file": "stretch.wav",
+    "text": "Time for a little stretch. Want to join me?",
+    "seconds": 3.725
+  },
+  "yawn": {
+    "file": "yawn.wav",
+    "text": "I am getting a little sleepy. Remember to take a break too.",
+    "seconds": 4.7
+  },
+  "look": {
+    "file": "look.wav",
+    "text": "Let me see. What are you working on?",
+    "seconds": 3.175
+  },
+  "hop": {
+    "file": "hop.wav",
+    "text": "A little hop to brighten the day!",
+    "seconds": 3.05
+  },
+  "whale-hug": {
+    "file": "whale-hug.wav",
+    "text": "A hug for my little whale always makes me feel better.",
+    "seconds": 4.175
+  },
+  "sakura-personal": {
+    "file": "sakura-personal.wav",
+    "text": "There, I fixed my bow. How does it look?",
+    "seconds": 3.525
+  },
+  "stella-personal": {
+    "file": "stella-personal.wav",
+    "text": "Thanks for keeping me company. I hope your day goes smoothly.",
+    "seconds": 4.65
+  },
+  "yuzu-personal": {
+    "file": "yuzu-personal.wav",
+    "text": "Hat in place. I am ready to go!",
+    "seconds": 3.325
+  }
+}

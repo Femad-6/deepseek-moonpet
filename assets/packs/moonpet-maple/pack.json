@@ -1,0 +1,8 @@
+{
+  "id": "moonpet-maple",
+  "displayName": "Maple · 英文动作与鼓励",
+  "description": "25 句点击鼓励与 9 句专属动作台词。",
+  "audioLanguage": "en-US",
+  "voiceProvider": "hexgrad/Kokoro-82M-v1.1-zh/af_maple",
+  "displayNameEn": "Maple · English motion & encouragement"
+}

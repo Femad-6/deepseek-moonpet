@@ -1,0 +1,59 @@
+{
+  "model": "hexgrad/Kokoro-82M-v1.1-zh",
+  "revision": "01e7505bd6a7a2ac4975463114c3a7650a9f7218",
+  "modelSha256": "b1d8410fa44dfb5c15471fd6c4225ea6b4e9ac7fa03c98e8bea47a9928476e2b",
+  "voice": "af_maple",
+  "speed": 0.95,
+  "device": "cuda",
+  "seed": 20261024,
+  "catalogueSha256": "679556891d52932ebc561f3a730149d3c6dc1bb57f902463853b5bc9092f5b61",
+  "sampleRate": 24000,
+  "tailPadSeconds": 0.45,
+  "clips": [
+    {
+      "file": "wave.wav",
+      "sha256": "59158381779cbd001f93798e8bf40ee98ddca33097b88ce910695914345d60b8",
+      "seconds": 3.325
+    },
+    {
+      "file": "stretch.wav",
+      "sha256": "1590dfe9c9766e9d8821b82c19e6435ce76ce9a358eb67dfc0acf4cf936aaf96",
+      "seconds": 3.725
+    },
+    {
+      "file": "yawn.wav",
+      "sha256": "a891e5b97d452dec03f5ab1e6fd09892194bc53f6efdae38fba49bda2feafd2c",
+      "seconds": 4.7
+    },
+    {
+      "file": "look.wav",
+      "sha256": "f5af4dc6af06bcb46b24b62a524ea098f679fcfb85ecf24ea7fbd933cf415c86",
+      "seconds": 3.175
+    },
+    {
+      "file": "hop.wav",
+      "sha256": "866b5018797630f4769db0e2593ec527ce71b85a67acc382a675f24797f06177",
+      "seconds": 3.05
+    },
+    {
+      "file": "whale-hug.wav",
+      "sha256": "6d7d63dd705cc4a90fb032735cba75c3323efa7cff03c156bdacbb597ea9ca37",
+      "seconds": 4.175
+    },
+    {
+      "file": "sakura-personal.wav",
+      "sha256": "65337e4601d55376ef0173e919dc5e0d603b5ef6ee22574b5c06e8dd247bc961",
+      "seconds": 3.525
+    },
+    {
+      "file": "stella-personal.wav",
+      "sha256": "c52c159a33de9eca95aaa1ab8d40a041d4769228a0b86ea70bf923e73d81d7fc",
+      "seconds": 4.65
+    },
+    {
+      "file": "yuzu-personal.wav",
+      "sha256": "b76c3f6d322ce293eb5bac024b2668854a5e3a192b1b55184723a167c40944c4",
+      "seconds": 3.325
+    }
+  ]
+}

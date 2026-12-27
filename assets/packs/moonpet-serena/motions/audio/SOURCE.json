@@ -1,0 +1,9 @@
+{
+  "voice": "Serena",
+  "sources": [
+    "whale/motions/audio/SOURCE.json",
+    "sakura/motions/audio/SOURCE.json",
+    "stella/motions/audio/SOURCE.json",
+    "yuzu/motions/audio/SOURCE.json"
+  ]
+}

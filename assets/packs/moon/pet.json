@@ -1,12 +1,12 @@
 {
   "sprites": {
-    "idle": "idle.png",
-    "thinking": "thinking.png",
-    "working": "thinking.png",
-    "waiting": "wave.png",
-    "done": "wave.png",
-    "error": "thinking.png",
-    "stopped": "idle.png",
-    "offline": "idle.png"
+    "idle": "idle.webp",
+    "thinking": "thinking.webp",
+    "working": "thinking.webp",
+    "waiting": "wave.webp",
+    "done": "wave.webp",
+    "error": "thinking.webp",
+    "stopped": "idle.webp",
+    "offline": "idle.webp"
   }
 }

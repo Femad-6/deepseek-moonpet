@@ -1,0 +1,47 @@
+{
+  "whale-hug": {
+    "file": "whale-hug.wav",
+    "text": "抱抱小鲸鱼，心情也变好啦。",
+    "seconds": 2.96
+  },
+  "look": {
+    "file": "look.wav",
+    "text": "让我看看，你在忙什么呀？",
+    "seconds": 3.04
+  },
+  "wave": {
+    "file": "wave.wav",
+    "text": "你好呀，见到你真开心。",
+    "seconds": 2.4
+  },
+  "stretch": {
+    "file": "stretch.wav",
+    "text": "唔，陪我伸个懒腰，好不好？",
+    "seconds": 3.28
+  },
+  "yawn": {
+    "file": "yawn.wav",
+    "text": "有一点点困啦，你也记得休息哦。",
+    "seconds": 3.12
+  },
+  "hop": {
+    "file": "hop.wav",
+    "text": "嘿，轻轻跳一下，开心满满。",
+    "seconds": 3.04
+  },
+  "sakura-personal": {
+    "file": "sakura-personal.wav",
+    "text": "整理一下蝴蝶结，好看吗？",
+    "seconds": 2.64
+  },
+  "stella-personal": {
+    "file": "stella-personal.wav",
+    "text": "谢谢你的陪伴，愿你今天顺顺利利。",
+    "seconds": 4.08
+  },
+  "yuzu-personal": {
+    "file": "yuzu-personal.wav",
+    "text": "扶好小帽子，元气满满。",
+    "seconds": 2.72
+  }
+}

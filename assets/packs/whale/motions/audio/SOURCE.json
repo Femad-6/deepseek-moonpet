@@ -1,0 +1,68 @@
+{
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+  "revision": "0c0e3051f131929182e2c023b9537f8b1c68adfe",
+  "speaker": "Serena",
+  "instruction": "甜美柔软的中文女声，语气温柔亲近，像可爱的桌面伙伴轻声陪伴。带着轻轻的微笑，自然说话，音高稍高而舒适，声音清澈柔和，语速舒缓，咬字清楚，句尾轻柔，短句自然换气。",
+  "sampleRate": 24000,
+  "voiceCloning": false,
+  "temperature": 0.65,
+  "topP": 0.9,
+  "repetitionPenalty": 1.1,
+  "normalizedTargetLufs": -18,
+  "clips": [
+    {
+      "id": "whale-hug",
+      "text": "抱抱小鲸鱼，心情也变好啦。",
+      "file": "hug.wav",
+      "seconds": 2.96,
+      "approvedAudition": false,
+      "seed": 20261113,
+      "sha256": "898b8e04a3494d6687c5a59b69990b9ca64278b1f567cc7422c366127b89992c"
+    },
+    {
+      "id": "look",
+      "text": "让我看看，你在忙什么呀？",
+      "file": "look.wav",
+      "seconds": 3.04,
+      "approvedAudition": false,
+      "seed": 20261111,
+      "sha256": "f70e50a3f5bb8c3288b3ba15035820bf341c7b5f742aa9e2a8f50c44c2772703"
+    },
+    {
+      "id": "wave",
+      "text": "你好呀，见到你真开心。",
+      "file": "wave.wav",
+      "seconds": 2.4,
+      "approvedAudition": true,
+      "seed": 20261108,
+      "sha256": "72f4960bcc2c465d4af8df94e4c739341d146641f072e5db5731c4e213c2b1c1"
+    },
+    {
+      "id": "stretch",
+      "text": "唔，陪我伸个懒腰，好不好？",
+      "file": "stretch.wav",
+      "seconds": 3.28,
+      "approvedAudition": true,
+      "seed": 20261109,
+      "sha256": "142627536a6e45a26e5e7e0541aa32391b98408170c9839b0fe6983fc6ebde1a"
+    },
+    {
+      "id": "yawn",
+      "text": "有一点点困啦，你也记得休息哦。",
+      "file": "yawn.wav",
+      "seconds": 3.12,
+      "approvedAudition": true,
+      "seed": 20261110,
+      "sha256": "d15d6b29d13fbf9231e18c6fc3d9d6ee46ae126ca4723fc623dd5ad7d3b9a1e2"
+    },
+    {
+      "id": "hop",
+      "text": "嘿，轻轻跳一下，开心满满。",
+      "file": "hop.wav",
+      "seconds": 3.04,
+      "approvedAudition": false,
+      "seed": 20261112,
+      "sha256": "5fe44686c6bc3bdc6703d109682edb8fe2496543e044e6119d1ed141df177eef"
+    }
+  ]
+}

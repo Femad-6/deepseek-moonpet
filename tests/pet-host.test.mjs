@@ -175,7 +175,7 @@ for (const character of ['whale', 'sakura', 'stella', 'yuzu']) test(`selecting $
     send(type, data, `${character}-session`)
     const result = await read()
     assert.equal(result.pet.status, status)
-    assert.equal(result.pet.sprite.file, `${status}.png`)
+    assert.equal(result.pet.sprite.file, `${status}.webp`)
     assert.ok(result.pet.sprite.url.includes(`pack=${character}`))
   }
 })
@@ -203,6 +203,47 @@ test('createUsageService reads signed-in DeepSeek account balance when DEEPSEEK_
 })
 
 
+test('four character motion catalogs are served safely and honor the saved opt-out', async () => {
+  const config = (await read('/dsh-moonpet/api/config')).config
+  try {
+    for (const spritePack of ['whale', 'sakura', 'stella', 'yuzu']) {
+      await read('/dsh-moonpet/api/config', 'PUT', JSON.stringify({ spritePack, petEnabled: true, idleMotionEnabled: true }))
+      const pet = (await read()).pet
+      assert.equal(pet.motions.length, 6)
+      assert.equal(pet.motions.reduce((sum, a) => sum + a.frames, 0), 144)
+      assert.ok(pet.motions.every(a => !('abs' in a)))
+      assert.ok(pet.motions.every(a => a.voice?.url && !('abs' in a.voice)))
+      const fetchArt = url => new Promise(resolve => {
+        const req = { url, method: 'GET', headers: {} }
+        routes.get(url.split('?')[0])(req, { writeHead(code, headers) { this.code = code; this.headers = headers }, end(bytes) { resolve({ code: this.code, headers: this.headers, bytes }) } })
+      })
+      const image = await fetchArt(pet.motions[0].url)
+      assert.equal(image.code, 200)
+      assert.equal(image.headers['Content-Type'], pet.motions[0].file.endsWith('.webp') ? 'image/webp' : 'image/png')
+      assert.ok(image.bytes.length > 1000)
+      {
+        const wave = pet.motions.find(a => a.id === 'wave')
+        assert.equal(wave.pages.length, 3)
+        for (const page of wave.pages) {
+          assert.ok(!('abs' in page))
+          assert.equal((await fetchArt(page.url)).code, 200)
+        }
+      }
+      const voice = await fetchArt(pet.motions[0].voice.url)
+      assert.equal(voice.code, 200)
+      assert.equal(voice.headers['Content-Type'], 'audio/wav')
+      assert.equal(Buffer.from(voice.bytes).toString('ascii', 0, 4), 'RIFF')
+      assert.equal((await fetchArt(`/dsh-moonpet/asset/motion-voice?pack=${spritePack}&file=..%2Fwave.wav`)).code, 404)
+      await read('/dsh-moonpet/api/config', 'PUT', '{"motionVoiceEnabled":false}')
+      assert.equal((await read('/dsh-moonpet/api/config')).config.motionVoiceEnabled, false)
+      assert.equal((await fetchArt(`/dsh-moonpet/asset/motion?pack=${spritePack}&file=..%2Fidle.png`)).code, 404)
+      await read('/dsh-moonpet/api/config', 'PUT', '{"idleMotionEnabled":false}')
+      assert.deepEqual((await read()).pet.motions, [])
+      assert.equal((await read('/dsh-moonpet/api/config')).config.idleMotionEnabled, false)
+    }
+  } finally { await read('/dsh-moonpet/api/config', 'PUT', JSON.stringify(config)) }
+})
+
 test('brand portrait is served as a self-contained SVG asset', async () => {
   const handler = routes.get('/dsh-moonpet/asset/ui/brand.svg')
   assert.equal(typeof handler, 'function')
@@ -213,4 +254,32 @@ test('brand portrait is served as a self-contained SVG asset', async () => {
   assert.match(bytes, /data:image\/webp;base64,/)
   assert.ok(Buffer.byteLength(bytes) <= 256 * 1024, 'portrait stays within the host icon limit')
   assert.doesNotMatch(bytes, /href="https?:/)
+})
+
+test('combined voice packs select the matching click and action recordings', async () => {
+  const route = '/dsh-moonpet/api/config'
+  const before = (await read(route)).config
+  try {
+    for (const [voicePack, text] of [['moonpet-serena', '扶好小帽子'], ['moonpet-maple', 'Hat in place']]) {
+      await read(route, 'PUT', JSON.stringify({spritePack:'yuzu', voicePack, idleMotionEnabled:true, petEnabled:true}))
+      const next=await read('/dsh-moonpet/api/next')
+      assert.equal(next.voicePack,voicePack)
+      assert.ok(next.voice?.url.includes(`pack=${voicePack}`))
+      const voice=(await read()).pet.motions.find(a=>a.id==='personal').voice
+      assert.ok(voice.text.includes(text))
+      assert.ok(voice.url.includes(`voicePack=${voicePack}`))
+      const status=await new Promise(resolve=>routes.get('/dsh-moonpet/asset/motion-voice')({url:voice.url,headers:{}},{writeHead(code){assert.equal(code,200)},end(bytes){resolve(bytes.subarray(0,4).toString())}}))
+      assert.equal(status,'RIFF')
+    }
+  } finally { await read(route,'PUT',JSON.stringify(before)) }
+})
+
+test('motion route serves validated WebP with the correct MIME and rejects unlisted files',async()=>{
+ const dir=path.join(pack,'motions');fs.mkdirSync(dir,{recursive:true})
+ const data=Buffer.from('UklGRiAAAABXRUJQVlA4TBMAAAAvAQAAEA8w//sfD/wPBxWI6H8AAA==','base64')
+ fs.writeFileSync(path.join(dir,'test.webp'),data)
+ fs.writeFileSync(path.join(pack,'motions.json'),JSON.stringify([{id:'wave',file:'test.webp',columns:2,rows:1,frames:2,timings:[100,100]}]))
+ async function asset(file){let code,headers,body;await routes.get('/dsh-moonpet/asset/motion')({url:`/dsh-moonpet/asset/motion?pack=test&file=${file}`,headers:{}},{writeHead(c,h){code=c;headers=h},end(bytes){body=bytes}});return{code,headers,body}}
+ const response=await asset('test.webp');assert.equal(response.code,200);assert.equal(response.headers['Content-Type'],'image/webp');assert.deepEqual(response.body,data)
+ assert.equal((await asset('unlisted.webp')).code,404)
 })

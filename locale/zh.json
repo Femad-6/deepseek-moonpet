@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "MoonPet 月伴",
+    "description": "DeepSeek Harness 里的状态宠物与番茄钟：角色随真实会话事件切换表情（思考、执行工具、等你确认、完成、失败），四位角色带 24 fps 动作与语音；内置番茄钟、休息提醒和本地 token/花费账本。点立绘右上角齿轮或 设置 → MoonPet 可改角色、大小、音量、界面语言（中文/English），导入 .zip 角色包或登记 GitHub owner/repo 角色包。不调用模型、不需要 API Key。停用插件后宠物、计时与会话监听停止；关闭“状态联动”可只保留静态立绘。",
+    "detail": "docs/DETAIL.md"
+  }
+}

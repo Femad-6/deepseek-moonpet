@@ -1,0 +1,8 @@
+{
+  "id": "moonpet-serena",
+  "displayName": "Serena · 中文动作与鼓励",
+  "description": "25 句点击鼓励与 9 句专属动作台词。",
+  "audioLanguage": "zh-CN",
+  "voiceProvider": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice/Serena",
+  "displayNameEn": "Serena · Chinese motion & encouragement"
+}

@@ -2,5 +2,12 @@
   "id": "moon",
   "displayName": "月伴 · Moon",
   "description": "MoonPet 默认角色：待机、思考和招手三种 AI 辅助生成立绘，无内置角色语音。",
-  "defaultSprite": "idle.png"
+  "defaultSprite": "idle.webp",
+  "crop": {
+    "x": 0.006379585326953748,
+    "y": 0.0007974481658692185,
+    "w": 0.988835725677831,
+    "h": 0.9992025518341308
+  },
+  "displayNameEn": "Moon · MoonPet"
 }

@@ -30,6 +30,21 @@ test('all outstanding approvals must settle before waiting ends', () => {
   assert.equal(pet.snapshot().status, 'waiting')
   pet.handle('a', event('approval/decided', { id: 'q', outcome: 'rejected' }))
   assert.equal(pet.snapshot().status, 'working')
+  assert.deepEqual(pet.snapshot().waiting, [])
+})
+
+test('the snapshot names the sessions that are waiting for an approval', () => {
+  const { pet } = setup()
+  pet.handle('a', event('turn/start', { turn: 1 }))
+  pet.handle('b', event('turn/start', { turn: 2 }))
+  pet.handle('b', event('approval/asked', { id: 'p' }))
+  pet.handle('b', event('approval/asked', { id: 'q' }))
+  assert.equal(pet.snapshot().status, 'waiting')
+  assert.deepEqual(pet.snapshot().waiting, [{ sessionId: 'b', approvals: 2 }])
+  pet.handle('b', event('approval/decided', { id: 'p', outcome: 'allowed-once' }))
+  assert.deepEqual(pet.snapshot().waiting, [{ sessionId: 'b', approvals: 1 }])
+  pet.dispose('b')
+  assert.deepEqual(pet.snapshot().waiting, [])
 })
 
 test('concurrent sessions do not show completion while another is running', () => {

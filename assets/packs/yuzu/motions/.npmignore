@@ -1,0 +1,4 @@
+# Originals stay in the working tree: PNG sources, and the earlier lossless pages.
+# The package ships only the re-encoded pages under opt/, which this does not match.
+/*.png
+/*.webp

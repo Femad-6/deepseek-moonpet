@@ -38,12 +38,26 @@ def main():
     parser.add_argument('--model-dir', type=Path, required=True)
     parser.add_argument('--out', type=Path, default=ROOT / 'voice-packs/kokoro-20261024')
     parser.add_argument('--audition', action='store_true', help='Generate only the first line of each voice')
+    parser.add_argument('--maple-actions', action='store_true', help='Generate the nine Maple motion lines')
     args = parser.parse_args()
     with (ROOT / 'docs/motivational-subtitles.csv').open(encoding='utf-8-sig', newline='') as file:
         reader = csv.DictReader(file)
         fields, lines = reader.fieldnames, list(reader)
     assert len(lines) == 25 and len({row['clip'] for row in lines}) == 25
     assert all(row[key].strip() for row in lines for key in ('japanese', 'chinese', 'english'))
+    if args.maple_actions:
+        texts = {
+            'wave': 'Hi there! I am so happy to see you.',
+            'stretch': 'Time for a little stretch. Want to join me?',
+            'yawn': 'I am getting a little sleepy. Remember to take a break too.',
+            'look': 'Let me see. What are you working on?',
+            'hop': 'A little hop to brighten the day!',
+            'whale-hug': 'A hug for my little whale always makes me feel better.',
+            'sakura-personal': 'There, I fixed my bow. How does it look?',
+            'stella-personal': 'Thanks for keeping me company. I hope your day goes smoothly.',
+            'yuzu-personal': 'Hat in place. I am ready to go!',
+        }
+        lines = [dict.fromkeys(fields, '') | {'clip': key, 'english': value} for key, value in texts.items()]
     assert digest(args.model_dir / 'kokoro-v1_1-zh.pth') == MODEL_SHA256, 'Unexpected model weights'
 
     import numpy as np
@@ -65,6 +79,8 @@ def main():
     selected = lines[:1] if args.audition else lines
     args.out.mkdir(parents=True, exist_ok=True)
     for pack_id, display, voice, lang, column, speed in PACKS:
+        if args.maple_actions and voice != 'af_maple':
+            continue
         pack = args.out / pack_id
         voices = pack / 'voices'
         voices.mkdir(parents=True, exist_ok=True)
@@ -127,7 +143,8 @@ def main():
             'Original MoonPet motivational text, with Chinese, English and Japanese subtitles.\n'
             'Only the listed audio language is spoken. See generation.json for hashes and settings.\n'
             'Audio style names are descriptive labels, not guarantees of acted emotions.\n', encoding='utf-8')
-    print(f'COMPLETE: {len(PACKS)} packs, {len(PACKS) * len(selected)} clips: {args.out}', flush=True)
+    pack_count = 1 if args.maple_actions else len(PACKS)
+    print(f'COMPLETE: {pack_count} packs, {pack_count * len(selected)} clips: {args.out}', flush=True)
 
 
 if __name__ == '__main__':
